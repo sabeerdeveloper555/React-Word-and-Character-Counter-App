@@ -1,0 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz@0,17..18;1,17..18&display=swap");
+
+@import "tailwindcss";
+
+body {
+  font-family: "Google Sans", sans-serif;
+}
