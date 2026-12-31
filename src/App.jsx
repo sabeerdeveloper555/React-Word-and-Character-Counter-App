@@ -2,22 +2,8 @@ import { useState } from "react";
 
 export default function App() {
   const [text, setText] = useState("");
+  
   const maxLength = 100;
-
-  const wordCounts = () => {
-    if (text.trim() === "") {
-      return 0;
-    }
-    return text.trim().split(/\s+/).length;
-  };
-
-  const characterCountWithSpaces = () => {
-    return text.length;
-  };
-
-  const characterCountWithoutSpaces = () => {
-    return text.replace(/\s/g, "").length;
-  };
 
   const remainingCharacters = maxLength - text.length;
 
@@ -48,23 +34,21 @@ export default function App() {
           <div className="bg-slate-900 p-4 rounded-xl text-center flex flex-col gap-2">
             <h2 className="text-gray-300">Words</h2>
             <span className="text-2xl font-bold text-white">
-              {wordCounts()}
+              {text.trim() === "" ? 0 : text.trim().split(/\s+/).length}
             </span>
           </div>
 
           {/* Character Card */}
           <div className="bg-slate-900 p-4 rounded-xl text-center flex flex-col gap-2">
             <h2 className="text-gray-300">Characters</h2>
-            <span className="text-2xl font-bold text-white">
-              {characterCountWithSpaces()}
-            </span>
+            <span className="text-2xl font-bold text-white">{text.length}</span>
           </div>
 
           {/* Character Without Spaces Card */}
           <div className="bg-slate-900 p-4 rounded-xl text-center flex flex-col gap-2">
             <h2 className="text-gray-300">Characters (Without Spaces)</h2>
             <span className="text-2xl font-bold text-white">
-              {characterCountWithoutSpaces()}
+              {text.replace(/\s/g, "").length}
             </span>
           </div>
         </div>
